@@ -41,6 +41,24 @@
   .steps div::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#0c1512;border:1px solid var(--green);color:var(--green);font-weight:800;display:grid;place-items:center}
   .steps b{color:var(--txt)}
   .note{margin-top:18px;font-size:13px;color:var(--mut)}
+  .upd{background:linear-gradient(135deg,#3b2a05,#1d1a0a);border:1px solid #a16207;border-radius:18px;padding:18px 20px;margin:4px 0 26px}
+  .upd h3{font-size:18px;color:var(--gold);margin-bottom:8px}
+  .upd ul{padding-left:20px;color:#efe7cf;font-size:15px}.upd li{margin:4px 0}
+  .upd p{font-size:14px;color:#e6dcc0;margin-top:8px}
+  .tut{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin-bottom:26px}
+  .tut h3{font-size:22px;margin-bottom:6px}.tut>p{color:var(--mut);font-size:15px;margin-bottom:16px}
+  .tut ol.big{list-style:none;counter-reset:t;padding:0}
+  .tut ol.big>li{counter-increment:t;position:relative;padding:0 0 18px 50px;font-size:15px;color:#d6e2dc}
+  .tut ol.big>li::before{content:counter(t);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--green);color:#06110d;font-weight:900;display:grid;place-items:center}
+  .tut ol.big>li b.t{display:block;color:var(--txt);font-size:16px;margin-bottom:3px}
+  .tut ul{padding-left:20px;margin-top:4px}.tut ul li{margin:3px 0}
+  .perm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:6px}
+  .perm div{background:#0c1512;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:#d6e2dc}
+  .perm div b{display:block;color:var(--txt);margin-bottom:4px;font-size:15px}
+  .perm .no{border-color:#3b4b44;opacity:.9}
+  details{background:#0c1512;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px;font-size:15px;color:#d6e2dc}
+  details summary{cursor:pointer;font-weight:700;color:var(--txt)}details p{margin-top:8px}
+  kbd{background:#24382f;border-radius:6px;padding:1px 6px;font-family:inherit;font-size:13px}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;color:var(--mut);font-size:14px}
   footer b{color:var(--txt)}
 </style>
@@ -51,10 +69,21 @@
     <span class="tag">FETECS JK 2026 · EETEPA Juscelino Kubitschek · Agroindústria 26A</span>
     <h1>Apps VR: <span class="g">Greenwashing</span><br><span class="x">Desmascarado</span></h1>
     <p>Dois aplicativos de realidade virtual para celular. Primeiro você vê o que as empresas prometem; depois, os fatos aparecem. Funciona na tela ou em óculos VR Box.</p>
+    <p style="margin-top:18px"><a href="#tutorial" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#13211c;border:1px solid #34d399;color:#a7f3d0;font-weight:700;text-decoration:none">📘 Primeira vez? Veja como instalar</a></p>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="upd" id="atualizacao">
+    <h3>🆕 Atualização de 02/12/2026: O Rótulo e a Verdade v1.4 e Maquiagem Verde v1.1</h3>
+    <ul>
+      <li><b>Sensor de movimento corrigido:</b> agora funciona também em celulares <b>sem giroscópio</b> (usa bússola e acelerômetro) e nos aparelhos mais simples.</li>
+      <li><b>Nova tela "📱 Sensor de movimento"</b> na primeira abertura: mostra os sensores do celular, pede para você <b>permitir</b> e testa na hora (o ponto fica verde).</li>
+      <li><b>Sem nenhum sensor?</b> Dá para olhar arrastando o dedo; no VR Box a cena gira sozinha, devagar.</li>
+    </ul>
+    <p>Já tem o app instalado? É só baixar de novo e instalar por cima (toque em <b>Atualizar</b>). Não precisa desinstalar.</p>
+  </div>
+
   <div class="grid">
     <article class="app">
       <div class="top rot">
@@ -87,16 +116,45 @@
     </article>
   </div>
 
-  <section class="how">
-    <h3>Como instalar no celular</h3>
-    <div class="steps">
-      <div><b>Baixe o APK</b> tocando no botão do aplicativo que você quer.</div>
-      <div><b>Abra o arquivo</b> baixado (na notificação ou na pasta Downloads).</div>
-      <div><b>Permita a instalação</b> se o Android pedir: "Instalar apps desconhecidos" → permitir para o navegador.</div>
-      <div><b>Abra o app</b> e escolha "Iniciar na tela" ou "Iniciar no VR Box". No VR Box, vire o celular de lado e encaixe nos óculos.</div>
+  <section class="tut" id="tutorial">
+    <h3>📘 Tutorial: primeira instalação</h3>
+    <p>Siga na ordem. Leva uns 2 minutos e só precisa ser feito uma vez em cada celular.</p>
+    <ol class="big">
+      <li><b class="t">Baixe o APK</b>Toque em <b>⬇ Baixar APK</b> no aplicativo que você quer. Se o navegador avisar que "este tipo de arquivo pode ser prejudicial", toque em <b>Baixar mesmo assim</b>: o aviso aparece para todo APK que não vem da Play Store.</li>
+      <li><b class="t">Abra o arquivo baixado</b>Toque na notificação de download ou abra o app <b>Arquivos</b> → <b>Downloads</b> e toque no arquivo que termina em <b>.apk</b>.</li>
+      <li><b class="t">Permita instalar apps desconhecidos (só na primeira vez)</b>O Android vai mostrar "Por segurança, seu celular não permite instalar apps desconhecidos desta fonte". Toque em <b>Configurações</b>, ative <b>Permitir desta fonte</b> e volte.
+        <ul><li>Se não aparecer o aviso: <b>Configurações</b> → <b>Apps</b> → <b>Acesso especial</b> → <b>Instalar apps desconhecidos</b> → escolha o navegador (Chrome) ou o app Arquivos → <b>Permitir</b>.</li>
+        <li>Em Samsung, Xiaomi e Motorola o nome pode mudar um pouco, mas sempre fica em Apps ou Segurança.</li></ul></li>
+      <li><b class="t">Instale</b>Toque em <b>Instalar</b>. Se o <b>Google Play Protect</b> avisar que o app é desconhecido, toque em <b>Mais detalhes</b> → <b>Instalar mesmo assim</b>. Isso acontece porque o app não está na Play Store, e não porque tem algo errado.</li>
+      <li><b class="t">Abra o app e permita o sensor de movimento</b>Toque em <b>Iniciar na tela</b> ou <b>Iniciar no VR Box</b>. Na primeira vez aparece a tela <b>📱 Sensor de movimento</b>:
+        <ul><li>toque em <b>✅ Permitir sensor de movimento</b>;</li>
+        <li>gire o celular devagar para os lados: quando o ponto ficar <b>verde</b> (✅ Funcionando!), toque em <b>Continuar</b>.</li>
+        <li>Se o celular não tiver sensor, toque em <b>Continuar sem sensor</b> e olhe em volta arrastando o dedo.</li></ul></li>
+      <li><b class="t">Use no VR Box</b>Vire o celular deitado, encaixe nos óculos com a tela centralizada e olhe para frente. Se a cena ficar torta, aperte <b>🎯 0°</b> olhando para a frente (ou tire o celular, aperte e encaixe de novo).</li>
+    </ol>
+
+    <h3 style="margin-top:8px">🔐 O que o app precisa que você permita</h3>
+    <div class="perm">
+      <div><b>✅ Instalar apps desconhecidos</b>Só para o navegador ou o app Arquivos, uma vez, para conseguir instalar o APK. Depois pode desativar de novo.</div>
+      <div><b>✅ "Instalar mesmo assim" no Play Protect</b>Aviso padrão para apps fora da Play Store.</div>
+      <div><b>✅ Sensor de movimento</b>Na tela do próprio app: é o que faz a imagem acompanhar o movimento do celular (360°).</div>
+      <div class="no"><b>❌ Não pede</b>Câmera, microfone, localização, contatos, fotos nem internet. O app funciona sem internet depois de instalado.</div>
     </div>
-    <p class="note"><b>Sensor de movimento:</b> na primeira vez, o app mostra a tela "Sensor de movimento". Toque em <b>Permitir</b> e gire o celular; quando o ponto ficar verde, está funcionando. Celulares sem giroscópio usam a bússola e o acelerômetro; se não houver nenhum sensor, dá para olhar arrastando o dedo, e no VR Box a cena gira sozinha.</p>
-    <p class="note">Os aplicativos não precisam de internet depois de instalados e não pedem nenhuma permissão especial. O Google Play Protect pode avisar que o app é "desconhecido" porque ele não está na Play Store; é só tocar em "Instalar assim mesmo".</p>
+
+    <h3 style="margin-top:22px">💡 Para funcionar melhor</h3>
+    <div class="perm">
+      <div><b>🔋 Desligue a economia de bateria</b>Em alguns celulares o modo de economia deixa o sensor lento ou travado.</div>
+      <div><b>🧲 Tire capas com ímã</b>Capas de carteira com ímã atrapalham a bússola dos celulares sem giroscópio.</div>
+      <div><b>🔆 Brilho alto e volume ligado</b>No VR Box a imagem fica mais nítida, e o app tem sons na hora da revelação.</div>
+      <div><b>🔄 Calibre a bússola</b>Sem giroscópio, se a imagem "andar" sozinha, faça um movimento de <b>8 no ar</b> com o celular algumas vezes.</div>
+    </div>
+
+    <h3 style="margin-top:22px">❓ Problemas comuns</h3>
+    <details><summary>Aparece "App não instalado"</summary><p>Libere espaço no celular e tente de novo. Se você tinha uma versão baixada de outro lugar, desinstale a antiga primeiro e instale a deste site.</p></details>
+    <details><summary>A imagem não se mexe quando giro o celular</summary><p>Toque no botão <b>📱 Giro</b> para abrir a tela do sensor e use <b>Permitir</b>. Se a tela disser que o celular não tem sensor, use o dedo (ou, no VR Box, a cena gira sozinha).</p></details>
+    <details><summary>A imagem treme ou vai para o lado sozinha</summary><p>Acontece em celulares sem giroscópio. Afaste de metais e ímãs, faça o movimento de 8 no ar e aperte <b>🎯 0°</b>.</p></details>
+    <details><summary>No VR Box a imagem ficou de lado</summary><p>Encaixe o celular deitado, com o botão de volume para cima. O app gira a tela sozinho; se precisar, ative a <b>rotação automática</b> do celular.</p></details>
+    <details><summary>Como atualizar para uma versão nova?</summary><p>Baixe o APK novo aqui e abra: o Android mostra <b>Atualizar</b>. Não precisa desinstalar a versão antiga.</p></details>
   </section>
 </main>
 
